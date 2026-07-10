@@ -1,0 +1,15 @@
+services:
+  3xui:
+    image: $XUI_IMAGE
+    container_name: 3xui_app
+    network_mode: host
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    env_file:
+      - .env
+    volumes:
+      - ./db/:/etc/x-ui/
+      - ./cert/:/root/cert/
+      - ./acme/:/root/.acme.sh/
